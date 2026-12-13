@@ -1,5 +1,16 @@
 # Decisions
 
+## 2026-12-13 - Two-color theme with light toggle
+
+The site uses two colors, black olive (`#1D2517`) and pale pink (`#F2CDD5`),
+with dark mode as the default. The navbar toggle adds a `light` class to
+`<html>` that swaps the two colors, and the choice persists in `localStorage`.
+Hovered links invert the two colors.
+All text uses a system monospace stack, so no web fonts are loaded. The
+projects page lists research and popular writing as plain text instead of
+cards.
+
+
 ## 2026-09-01 - Support selectable resume variants
 
 The resume build defaults to the one-page technical resume and accepts

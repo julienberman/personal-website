@@ -28,10 +28,10 @@ const social_links = [
   },
 ];
 
-export default function Home() {
+export default function Info() {
   return (
-    <main className="grid min-h-[calc(100vh-129px)] gap-10 md:grid-cols-[1fr_2fr]">
-      <section className="flex flex-col items-center gap-5 md:border-r md:border-border md:pr-10">
+    <main className="grid min-h-[calc(100vh-129px)] gap-10 md:grid-cols-[2fr_1fr]">
+      <section className="flex flex-col items-center gap-5 md:order-last md:border-l md:border-border md:pl-10">
         <div className="w-full max-w-xs">
           <PhotoCard />
         </div>
@@ -67,13 +67,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="flex flex-col gap-6 md:pl-4">
-        <div className="space-y-3">
-          <h1 className="max-w-3xl text-4xl font-semibold tracking-tight sm:text-5xl">
-            About
-          </h1>
-        </div>
-
+      <section className="flex flex-col gap-6 md:pr-4">
         <div className="max-w-3xl space-y-5 text-lg leading-8">
           <p>
             I am a senior at Harvard interested in economics, politics, and
