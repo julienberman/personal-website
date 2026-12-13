@@ -35,11 +35,12 @@ personal-website/
 |       |-- components/
 |       |   |-- photos/
 |       |   |   `-- photo_card.tsx
-|       |   |-- projects/
-|       |   |   |-- research_card.tsx
-|       |   |   `-- software_card.tsx
 |       |   `-- ui/
-|       |       `-- copy_button.tsx
+|       |       |-- button.tsx
+|       |       |-- copy_button.tsx
+|       |       |-- input.tsx
+|       |       |-- link.tsx
+|       |       `-- theme_toggle.tsx
 |       `-- lib/
 |           `-- utils.ts
 |-- resume/
@@ -58,7 +59,6 @@ personal-website/
 - `frontend/src/app/`: route composition and app-level layout/pages.
 - `frontend/src/app/globals.css`: global CSS entrypoint and Tailwind import.
 - `frontend/src/components/photos/`: photo-oriented display components.
-- `frontend/src/components/projects/`: project card components.
 - `frontend/src/components/ui/`: shared UI primitives.
 - `frontend/src/lib/`: shared frontend utilities.
 - `resume/`: selectable LaTeX resume sources, shared styles, and build target.

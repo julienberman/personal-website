@@ -1,33 +1,12 @@
 import type { Metadata } from "next";
-import {
-  Geist,
-  Geist_Mono,
-  JetBrains_Mono,
-  Public_Sans,
-} from "next/font/google";
 
 import "./globals.css";
 
 import { Button } from "@/components/ui/button";
 import { Link } from "@/components/ui/link";
-import { cn } from "@/lib/utils";
+import { ThemeToggle } from "@/components/ui/theme_toggle";
 
-const publicSans = Public_Sans({ subsets: ["latin"], variable: "--font-sans" });
-
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
-  variable: "--font-mono",
-});
-
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+const theme_script = `if (localStorage.getItem("theme") === "light") document.documentElement.classList.add("light");`;
 
 export const metadata: Metadata = {
   title: "Julien Berman",
@@ -40,25 +19,25 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="en"
-      className={cn(jetbrainsMono.variable, "font-sans", publicSans.variable)}
-    >
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: theme_script }} />
+      </head>
+      <body className="antialiased">
         <div className="mx-auto min-h-screen w-full max-w-6xl px-6 sm:px-10">
-          <header className="sticky top-0 z-50 flex items-center gap-6 border-b border-border bg-background/90 py-5 backdrop-blur supports-[backdrop-filter]:bg-background/70">
-            <Link
-              href="/"
-              className="text-lg font-bold tracking-tight text-foreground"
+          <header className="sticky top-0 z-50 flex items-center gap-6 border-b border-border bg-background py-5">
+            <Button
+              asChild
+              className="text-lg font-bold tracking-tight"
+              size="nav"
+              variant="ghost"
             >
-              Julien Berman
-            </Link>
+              <Link href="/">Julien Berman</Link>
+            </Button>
 
             <nav className="ml-auto flex items-center gap-2">
               <Button asChild size="nav" variant="ghost">
-                <Link href="/">Home</Link>
+                <Link href="/">Info</Link>
               </Button>
               <Button asChild size="nav" variant="ghost">
                 <Link href="/projects">Projects</Link>
@@ -68,6 +47,7 @@ export default function RootLayout({
                   Resume
                 </a>
               </Button>
+              <ThemeToggle />
             </nav>
           </header>
 
